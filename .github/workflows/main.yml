@@ -53,6 +53,8 @@ jobs:
 
     needs: test
 
+    environment: DOCKER_CONFIG
+
     # Publish only when code is pushed to main.
     # Do not publish on pull requests.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
