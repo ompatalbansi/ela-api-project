@@ -47,6 +47,9 @@ async def log_http_requests(request: Request, call_next):
 
     return response
 
+@app.get("/", tags=["Health"])
+def health_check() -> dict[str, str]:
+    return {"status": "ELA Api is running!!"}
 
 @app.get("/health", tags=["Health"])
 def health_check() -> dict[str, str]:
